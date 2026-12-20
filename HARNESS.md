@@ -5,8 +5,25 @@ protocols, report design process, and hard-won lessons from building
 the Fabric Analytics Projects portfolio. It is the authoritative
 reference for all future sessions.
 
-Read this at the start of any planning or execution session before
-making decisions about architecture, tooling, or process.
+Consult it before making decisions about architecture, tooling, or
+process. Read only the section you need (jump by heading):
+
+| Task | Section |
+|---|---|
+| Start or end a session, /goal | Session Protocols |
+| Write CONTEXT.md | CONTEXT.md Maintenance Rules |
+| Branching, PR backfill | Git Branch Strategy |
+| MCP routing, startup checks, plugins | MCP & Skills Configuration |
+| Report redesign via Desktop Bridge | Report Design Workflow |
+| Layout, theme, scrim | Design Standards |
+| TMDL / PBIR edits | TMDL and PBIR Rules |
+| Hooks, commands, agents | Session automation |
+| Something broke | Known Fabric Gotchas |
+| Folder layout | Folder Structure Standard |
+
+Naming conventions, DAX rules and DirectLake/TMDL syntax rules live in
+CLAUDE.md (authoritative) — not repeated here. Legacy MCP material:
+docs/harness-history.md.
 
 ---
 
@@ -216,30 +233,15 @@ FabricEngineer defaults to the remote server for Fabric workspace models; the ro
 
 `.mcp.json` registers `fabric-mcp-server`: `npx -y @microsoft/fabric-mcp@1.9.0 server start --mode all --read-only`. Tool prefix `mcp__fabric-mcp-server__`. Read-only by design: `docs_*` (API specs, item types; work offline), `core_*`, `onelake_*`, `jobs_*` and `datafactory_*` (live; need `az login` before the server starts). It complements the Fabric Core connector, which stays the path for lifecycle writes. `onelake_list-workspaces` returns only workspaces visible to the signed-in account. The version is pinned, so bump it deliberately.
 
-### VS Code MCP Servers (Copilot side)
-
-**Local `mcp.json` servers:**
-- `com.microsoft/azure` — Azure resources & AI Foundry (68 tools)
-- `fabric-rti-mcp` — KQL queries against Eventhouse
-
-**Extension-registered servers (auto-loaded):**
-- `powerbi-authoring-local` — Semantic model XMLA operations
-  - **Permissions wildcard:** `mcp__powerbi-authoring-local__*`
-- `Fabric MCP` — Fabric API specs for code generation
-- `Pylance MCP Server` — Python language intelligence
-
-**Note on naming:** `powerbi-authoring-local` is the runtime registration name
-(what appears in "MCP: List Servers"). The extension ID is
-`analysis-services.powerbi-modeling-mcp`. Use the runtime name in permission
-wildcards.
+VS Code Copilot-side MCP servers: see docs/harness-history.md.
 
 ### Skills-for-Fabric (v0.3.19)
 
 skills-for-fabric v0.3.19, two separate installs. Claude Code: `~/.claude/plugins/cache/fabric-collection/` (powerbi-authoring, fabric-skills); update with `claude plugin marketplace update fabric-collection` then `claude plugin update <plugin>@fabric-collection`. Copilot CLI: `~/.copilot/installed-plugins/fabric-collection/`; update with `copilot plugin update --all`. Always update both. fabric-authoring and fabric-consumption are legacy aliases of fabric-skills.
 
-### Write Gate — root cause (resolved 2026-10-07)
+### Write path notes
 
-`C:\Users\alisa\.mcp.json` registered powerbi-modeling-mcp v0.1.9 (Downloads folder). Claude Code loads `.mcp.json` from parent directories as project scope. v0.1.9 requires write confirmation by default (v1.0.0 skips it), so every write was auto-declined. Fix: `~/.mcp.json` renamed to `.mcp.json.retired-2026-10-07`, v0.1.9 deleted. Writes use prefix `mcp__plugin_powerbi-authoring_powerbi-modeling-mcp__*`. Verified by reversible write test on `sm_USGS_Earthquake`. Commit `020ea88` was not the real fix.
+Writes use prefix `mcp__plugin_powerbi-authoring_powerbi-modeling-mcp__*`. The 2026-10-07 write-gate root cause (stale v0.1.9 registration via a parent-folder `.mcp.json`) is in docs/harness-history.md; the Known Gotchas rows cover the symptoms.
 
 - Claude Desktop (ProjectPlanner) runs powerbi-modeling-mcp via `npx -y @microsoft/powerbi-modeling-mcp@latest --start --accept-eula` (no `--read-only`; fixed 2026-11-14).
 
@@ -406,7 +408,7 @@ Set as Canvas background (not Wallpaper), Stretch fit, 0% transparency.
 - UTF-8 without BOM — use Python `open(path, 'w', encoding='utf-8', newline='\n')`
 - Free-floating `//` comments cause `InvalidLineType` — only `///` descriptions attached to measures/columns are valid
 - `expressions.tmdl` for DirectLake: no comment lines of any kind, exact tab indentation required
-- Relationship syntax: dot notation (`fromColumn: fact.column`) not bracket notation
+- Relationship syntax and DirectLake partition/date rules: see CLAUDE.md (CRITICAL section)
 - After any `powerbi-modeling-mcp` write to a Git-connected workspace: commit in the workspace Source control panel, then `git pull` before editing TMDL (the drift hook reminds you). Use `database_operations ExportToTmdlFolder` only for models in workspaces that are not Git-connected.
 
 ### PBIR
@@ -414,11 +416,6 @@ Set as Canvas background (not Wallpaper), Stretch fit, 0% transparency.
 - In Power BI Desktop Format panel: `Horizontal` = Y position, `Vertical` = X position (confusingly named)
 - TOM auto-cascades table renames into DAX; PBIR visual JSON files do not — find-and-replace `Entity` references manually after table renames
 - `powerbi-report-author validate` after every batch of PBIR edits
-
-### DirectLake
-- `delta.columnMapping.mode=name` must be set at Delta table write time — cannot be retrofitted
-- `joinOnDateBehavior: DatePartOnly` required when joining `TimestampType` to `DateType` columns
-- Null GUID `00000000-0000-0000-0000-000000000000` as `workspaceId` in pipeline JSON is valid for same-workspace notebook references across Dev/Test/Prod
 
 ---
 
@@ -446,7 +443,6 @@ Set as Canvas background (not Wallpaper), Stretch fit, 0% transparency.
 | GitHub Secret must store the Value string | Not the Secret ID GUID — AADSTS7000215 if wrong |
 | Token scope for Power BI refresh | `https://analysis.windows.net/powerbi/api/.default` not `fabric.microsoft.com/.default` |
 | Fabric auto-commits during active Git sessions | Rebase your commits on top — never force push |
-| Theme file renamed with hash on Fabric sync | Update `report.json` to reference hashed filename under `RegisteredResources` |
 | `.pbix` open in Desktop → Bridge `reportDir: null` | Must open `.pbip` file, not `.pbix` or `definition.pbir` |
 | Desktop reload touches `database.tmdl` / `model.tmdl` | Always `git checkout --` these files before committing |
 | `powerbi-report-author` is not an npm package | It comes bundled with `powerbi-authoring@fabric-collection` plugin |
@@ -470,13 +466,7 @@ Set as Canvas background (not Wallpaper), Stretch fit, 0% transparency.
 
 ## DAX Standards
 
-- All measures in a dedicated `_Measures` calculated table
-- VAR/RETURN pattern for all measures with more than one expression step
-- Display folders required — minimum groupings: Volume, Amount, Time, Risk
-- `DIVIDE()` instead of `/` for all division (safe division, returns 0 not error)
-- `///` Copilot description on every measure
-- Hide all raw source columns — expose only measures and display-ready columns
-- No implicit measures
+See CLAUDE.md "DAX rules" (authoritative: VAR/RETURN on all measures, display folders, `///` descriptions, `DIVIDE()`, hidden raw columns, no implicit measures).
 
 ---
 
@@ -503,17 +493,7 @@ empty folders — Git does not track them.
 
 ## Naming Conventions
 
-| Artifact | Prefix | Example |
-|---|---|---|
-| Lakehouse | `lh_` | `lh_Finance_Bronze` |
-| Notebook | `nb_` | `nb_Finance_Silver` |
-| DataPipeline | `pl_` | `pl_Finance` |
-| SemanticModel | `sm_` | `sm_Finance` |
-| Report | `rpt_` | `rpt_Finance` |
-| Dashboard | `dashboard_` | `dashboard_Finance_Analysis` |
-| ML Model | `model_` | `model_BankChurn` |
-| Deployment Pipeline | `dp_` | `dp_Finance_Analysis` |
-| Data Agent | `agent_` | `agent_USGS_GeographicImpact` |
+See CLAUDE.md "Naming conventions" (authoritative).
 
 ---
 
@@ -522,4 +502,4 @@ empty folders — Git does not track them.
 > Every session that files its recap makes the next session faster
 > and more accurate.
 
-*Last updated: 2026-12-20 (fabric-mcp-server project registration, hook allowlist).*
+*Last updated: 2026-12-20 (fabric-mcp-server project registration, hook allowlist; trimmed duplicates, section index, legacy MCP notes moved to docs/harness-history.md).*
