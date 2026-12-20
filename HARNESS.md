@@ -212,6 +212,10 @@ git checkout dev-fabric-sync
 
 FabricEngineer defaults to the remote server for Fabric workspace models; the routing rule in `~/.claude/CLAUDE.md` sends all writes to the local server. Repo allow list needs only `mcp__plugin_powerbi-authoring_powerbi-modeling-mcp__*`.
 
+### Claude Code — Fabric MCP server (project scope, added 2026-12-20)
+
+`.mcp.json` registers `fabric-mcp-server`: `npx -y @microsoft/fabric-mcp@1.9.0 server start --mode all --read-only`. Tool prefix `mcp__fabric-mcp-server__`. Read-only by design: `docs_*` (API specs, item types; work offline), `core_*`, `onelake_*`, `jobs_*` and `datafactory_*` (live; need `az login` before the server starts). It complements the Fabric Core connector, which stays the path for lifecycle writes. `onelake_list-workspaces` returns only workspaces visible to the signed-in account. The version is pinned, so bump it deliberately.
+
 ### VS Code MCP Servers (Copilot side)
 
 **Local `mcp.json` servers:**
@@ -244,7 +248,7 @@ skills-for-fabric v0.3.19, two separate installs. Claude Code: `~/.claude/plugin
 1. VS Code: File → Open Folder → repo root. The Claude Code panel works in VS Code's open folder; `cd` in the terminal does not change it.
 2. F2 capacity must be running (`/pause-capacity` to check/resume). Paused capacity → remote server `404 Not Found`, local XMLA timeout.
 3. The SessionStart hook injects MCP, Azure and Git state automatically. Act on it:
-   - MCP WARNING → stale registration; remove it before working (`claude mcp get <name>` shows the scope).
+   - MCP WARNING → a `powerbi|fabric-mcp` registration outside the hook allowlist (`plugin:powerbi-authoring|fabric-skills:powerbi-modeling-mcp`, `fabric-mcp-server`); remove it, or extend the allowlist if it is legitimate (`claude mcp get <name>` shows the scope).
    - Azure NOT LOGGED IN → `az login --tenant c8cb697b-07d1-4c61-a5d9-bbe5ad099fe8 --use-device-code` as `alisaghi_fabric@alisaghi2015gmail.onmicrosoft.com`.
 
 ---
@@ -420,7 +424,7 @@ Set as Canvas background (not Wallpaper), Stretch fit, 0% transparency.
 
 ## Session automation (2026-11-11)
 
-- SessionStart hook (`.claude/hooks/session-start.ps1`): injects MCP, Azure and Git state into every new Claude Code session.
+- SessionStart hook (`.claude/hooks/session-start.ps1`): injects MCP, Azure and Git state into every new Claude Code session. Warns on any `powerbi|fabric-mcp` registration outside its allowlist (line 6); `fabric-rti-mcp` is not matched.
 - PostToolUse drift hook (`.claude/hooks/post-mcp-write.ps1`): after write operations on the local powerbi-modeling-mcp (`tool_input.request.operation` not Get/List/Connect/…), reminds: commit in workspace Source control, then `git pull`.
 - Pre-commit scan (`.githooks/pre-commit`) blocks only zero-GUID logicalId, zero ONT_WorkspaceId, and _PLACEHOLDER; zero workspaceId fields are valid same-workspace references. One-time setup per clone: `git config core.hooksPath .githooks`. Secret-scanning hook (Wave 3 / C3) deployed: `f720fa6`, `28ee2b1`. B3 (dev-environment repo): `9ffe10a`.
 - Project skill (`.claude/skills/`): /sync-status (read-only).
@@ -459,6 +463,7 @@ Set as Canvas background (not Wallpaper), Stretch fit, 0% transparency.
 | MCP returns 404 / XMLA timeout | F2 capacity paused — resume it |
 | Fabric App item shows Git status "Unsupported" | Fabric Apps don't sync via workspace Git — the Rayfin project repo is the source of control |
 | Skill missing from the `/` menu | `disable-model-invocation: true` hides it in this Claude Code version — use `.claude/commands/` for user-invoked workflows |
+| Hook warns "stale registration" for a new legitimate server | The allowlist in `session-start.ps1` line 6 didn't include it — add it there and mirror the change in dev-environment's template |
 | Hook can't see the MCP operation | powerbi-modeling-mcp puts it at `tool_input.request.operation` (e.g. Get, Update, ConnectFabric) |
 
 ---
@@ -517,4 +522,4 @@ empty folders — Git does not track them.
 > Every session that files its recap makes the next session faster
 > and more accurate.
 
-*Last updated: 2026-11-11 (session commands /session-start and /end-session, agents inventory, global analyst-mindset skill note, deny rules C1).*
+*Last updated: 2026-12-20 (fabric-mcp-server project registration, hook allowlist).*
