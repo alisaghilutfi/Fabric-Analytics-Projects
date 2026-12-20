@@ -3,7 +3,7 @@ $out = @("== Session start ==")
 
 $mcp = claude mcp list 2>$null | Select-String "powerbi|fabric-mcp"
 $out += "MCP:"; $out += ($mcp | ForEach-Object { "  " + $_.Line.Trim() })
-if ($mcp | Where-Object { $_.Line.Trim() -notmatch '^plugin:(powerbi-authoring|fabric-skills):powerbi-modeling-mcp' }) {
+if ($mcp | Where-Object { $_.Line.Trim() -notmatch '^(plugin:(powerbi-authoring|fabric-skills):powerbi-modeling-mcp|fabric-mcp-server:)' }) {
   $out += "WARNING: stale powerbi/fabric MCP registration present. Stop and report before working."
 }
 
