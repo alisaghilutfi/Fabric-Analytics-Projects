@@ -102,11 +102,16 @@ relationship <name>
 NOT `fromColumn: fact_transactions[customer_id]` — that will break import.
 
 #### PBIR report JSON
-The `config` field in report visuals is **escaped JSON string** (JSON inside JSON):
+`visual.json` is plain nested JSON: `visual`, and inside it `objects` and
+`visualContainerObjects`. Never write a stringified `config` (that is the legacy
+`report.json` format).
 ```json
-"config": "{\"version\":\"5.1.0\",\"singleVisual\":{\"visualType\":\"card\",...}}"
+"visual": {
+  "visualType": "cardVisual",
+  "objects": {},
+  "visualContainerObjects": {}
+}
 ```
-Every quote inside config is backslash-escaped. Never write raw nested JSON here.
 
 #### DirectLake partition syntax
 ```tmdl

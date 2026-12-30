@@ -235,9 +235,9 @@ FabricEngineer defaults to the remote server for Fabric workspace models; the ro
 
 VS Code Copilot-side MCP servers: see docs/harness-history.md.
 
-### Skills-for-Fabric (v0.3.19)
+### Skills-for-Fabric (Claude Code v0.3.27, Copilot CLI v0.3.19)
 
-skills-for-fabric v0.3.19, two separate installs. Claude Code: `~/.claude/plugins/cache/fabric-collection/` (powerbi-authoring, fabric-skills); update with `claude plugin marketplace update fabric-collection` then `claude plugin update <plugin>@fabric-collection`. Copilot CLI: `~/.copilot/installed-plugins/fabric-collection/`; update with `copilot plugin update --all`. Always update both. fabric-authoring and fabric-consumption are legacy aliases of fabric-skills.
+skills-for-fabric, two separate installs (versions checked 2026-12-30). Claude Code v0.3.27: `~/.claude/plugins/cache/fabric-collection/` (powerbi-authoring, fabric-skills); update with `claude plugin marketplace update fabric-collection` then `claude plugin update <plugin>@fabric-collection`. Copilot CLI v0.3.19: `~/.copilot/installed-plugins/fabric-collection/`; update with `copilot plugin update --all`. Always update both. fabric-authoring and fabric-consumption are legacy aliases of fabric-skills.
 
 ### Write path notes
 
@@ -319,7 +319,7 @@ Run the design-brief-writer agent for ws_<name> / rpt_<name> to produce a design
 After I confirm the brief, save it to ws_<name>/docs/design-brief-rpt_<name>.md.
 Wait for my approval before implementing.
 
-After approval, use powerbi-report-authoring to implement.
+After approval, use powerbi-report-cli to implement.
 After each page:
 1. Validate with powerbi-report-author validate
 2. Reload with powerbi-desktop reload
@@ -332,7 +332,7 @@ Make all layout decisions yourself.
 Do not commit until all pages are complete and verified.
 ```
 
-The agent is read-only and applies the Layout Trifecta and Lotusoftware theme; the powerbi-report-design plugin skill is the fallback when the agent is not suitable.
+The agent is read-only and applies the Layout Trifecta and Lotusoftware theme; the powerbi-report-cli plugin skill is the fallback when the agent is not suitable.
 
 ### Phase 5 — After Desktop session cleanup
 
@@ -370,6 +370,13 @@ Content zone safe area: x=220 to x=1268, y=68 to y=708 (20px margins).
 ### Lotusoftware theme
 
 File: `Lotusoftware_Base_Theme.json` at repo root.
+
+Two teal roles, both intentional:
+
+| Teal | Role |
+|---|---|
+| `#197278` | Primary data colour (first in `dataColors`, `tableAccent`) |
+| `#0F6C74` | `accent` and header bar |
 
 Deployment path:
 ```
