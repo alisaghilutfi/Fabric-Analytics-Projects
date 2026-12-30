@@ -110,17 +110,15 @@ When starting a session on this project:
 3. Read HARNESS.md for tool and authentication reference
 4. Use Fabric MCP to connect to ws_Finance_Analysis and verify live state:
    - Confirm sm_Finance semantic model exists, tables/relationships/measures match `sm_Finance.SemanticModel/definition/`
-   - Confirm rpt_Finance report exists with 4 pages matching `rpt_Finance.Report/definition/`
+   - Confirm rpt_Finance report exists with 3 pages matching `rpt_Finance.Report/definition/`
    - Confirm pl_Finance pipeline exists and references valid notebook/lakehouse object IDs
    - Confirm lh_Finance_Bronze / lh_Finance_Silver lakehouses exist with expected tables
 5. Only after live-state verification, use powerbi-modeling-mcp for any new semantic model/DAX work
-6. Follow skills at C:\Users\alisa\skills-for-fabric:
-   - Power BI planning: skills/powerbi-report-planning/SKILL.md
-   - Power BI design: skills/powerbi-report-design/SKILL.md
-   - Power BI authoring: skills/powerbi-report-authoring/SKILL.md
-   - Semantic model: skills/semantic-model-authoring/SKILL.md
-7. Reference screenshots in the images/ folder for visual targets
-8. See CLAUDE.md in this folder for naming conventions, TMDL/PBIR format rules, and known Fabric gotchas
+6. Use the installed skills-for-fabric plugin skills:
+   - Power BI report (planning, design, authoring): powerbi-report-cli
+   - Semantic model: semantic-model-authoring
+7. Reference screenshots in the docs/images/ folder for visual targets
+8. See CLAUDE.md in the repo root for naming conventions, TMDL/PBIR format rules, and known Fabric gotchas
 
 ## Session Recap Template
 When finishing a session, replace the section below with actual results:
@@ -270,7 +268,7 @@ ws_Finance_Analysis-specific context only.
 - **Workspace**: `ws_Finance_Analysis`
 - **GitHub repo**: `https://github.com/alisaghilutfi/Fabric-Analytics-Projects`
 - **Git folder**: `/ws_Finance_Analysis` (top-level folder in repo)
-- **Fabric Git branch**: `dev-fabric-sync` → PR → `main`
+- **Fabric Git branch**: `dev-fabric-sync` → PR → `main` → backfill `test` (see HARNESS.md)
 - **Fabric account**: `alisaghi_fabric@alisaghi2015gmail.onmicrosoft.com`
 - **Pattern**: follows the same conventions as `ws_USGS_Earthquake` in this repo
 
@@ -284,7 +282,7 @@ Three-layer medallion. All artifacts in `ws_Finance_Analysis/` folder.
 Bronze Lakehouse  (lh_Finance_Bronze)  — raw CSV → Delta tables
 Silver Lakehouse  (lh_Finance_Silver)  — cleaned star schema tables
 Semantic Model    (sm_Finance)         — DirectLake on Silver
-Report            (rpt_Finance)        — 4 pages, Layout Trifecta
+Report            (rpt_Finance)        — 3 pages, Layout Trifecta
 DataPipeline      (pl_Finance)         — orchestrates Bronze → Silver notebooks
 ```
 
