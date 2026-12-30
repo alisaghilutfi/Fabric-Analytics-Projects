@@ -295,7 +295,7 @@ A React + Vite web app backed by Rayfin that surfaces USGS earthquake analytics 
 
 ### Scaffold (2026-10-15)
 - Command: `npm create @microsoft/rayfin@latest -- "FabricApp_USGS_Earthquake" --template blankapp --workspace "ws_USGS_Earthquake"` (create-rayfin@1.36.2)
-- Location: `ws_USGS_Earthquake/FabricApp_USGS_Earthquake/`
+- Location: `apps/FabricApp_USGS_Earthquake` (Fabric-Apps-Projects repo)
 - 18 agent skills seeded under `.agents/skills/` (analytics, connectors, data-modeling, dax-authoring, visuals, crud-ui, fabric-data-agent, etc.)
 - `.mcp.json` registers `@microsoft/rayfin-mcp` as local MCP server
 - `rayfin/.env` contains `RAYFIN_WORKSPACE_NAME=ws_USGS_Earthquake`
@@ -340,7 +340,6 @@ Lakehouse SQL analytics connector (`lh_usgs_earthquake`) is blocked on TDS port 
 | Medium | Branded header strip on all report pages | Dark rectangle #094780, 40px, full width — deferred by Ali |
 | Medium | Drill-through: Geographic -> Event Detail | Wire map/country bar to drill to Page 4 filtered by country |
 | Medium | Date notebook guard in pipeline | `nb_USGS_Earthquake_Date` not wired into pipeline as prerequisite |
-| Medium | Branded header strip on all report pages | Dark rectangle #094780, 40px, full width — deferred by Ali |
 | Medium | Configure pl_USGS_Earthquake on a schedule | Daily or weekly trigger so Gold table stays current without manual runs |
 | Low | Wire onto_USGS_Earthquake to Data Agents | Connect ontology for inherited context once item stabilises in preview |
 | Low | Tooltip page for map | Show Title, Magnitude, Significance Class, Place Description on hover |

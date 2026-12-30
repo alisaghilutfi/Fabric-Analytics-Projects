@@ -17,7 +17,7 @@ operational monitoring of a bike rental network.
 ## Workspace
 - **Fabric workspace:** ws_RTI_BicycleRentals
 - **GitHub repo:** alisaghilutfi/Fabric-Analytics-Projects
-- **Local path:** C:\Users\alisa\Fabric-Analytics-Projects\ws_RTI_BicycleRentals
+- **Local path:** C:\Users\alisa\DS-ML-DL\Fabric-Analytics-Projects\ws_RTI_BicycleRentals
 
 ## Architecture
 - **Ingestion:** Eventstream for live rental events
@@ -47,11 +47,11 @@ When starting a session on this project:
 2. Read PROJECTS.md for current status and blockers
 3. Read HARNESS.md for tool and authentication reference
 4. Use Fabric MCP to connect to ws_RTI_BicycleRentals
-5. Follow skills at C:\Users\alisa\skills-for-fabric:
-   - Eventhouse: skills/eventhouse-authoring-cli/SKILL.md
-   - Eventstream: skills/eventstream-authoring-cli/SKILL.md
-   - Spark/Lakehouse: skills/spark-authoring-cli/SKILL.md
-   - Power BI report: skills/powerbi-report-authoring/SKILL.md
+5. Use the installed skills-for-fabric plugin skills:
+   - Eventhouse: eventhouse-cli
+   - Eventstream: eventstream-cli
+   - Spark/Lakehouse: spark-cli
+   - Power BI report: powerbi-report-cli
 
 ## Actual State (audited 2026-07-24)
 
@@ -113,6 +113,7 @@ live and running.
   action), Rebalancing Queue (Fill/Empty stations + flag button). AlertSubscription
   entity for write-back. Rayfin item ID: `3d942f93-b1f3-4e01-abf8-e664b0ff969b`.
   **Live URL: https://humid-gem-4f2e8b4d0a-northeurope.webapp.fabricapps.net**
+  Source: `apps/FabricApp_RTI_BicycleRentals` (Fabric-Apps-Projects repo).
 
 ## Task Flow Studio (run 2026-08-29)
 A Task Flow Studio pass confirmed the workspace follows the **event-medallion

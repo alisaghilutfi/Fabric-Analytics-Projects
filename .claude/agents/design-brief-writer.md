@@ -75,7 +75,7 @@ For each report page:
 - Confirm text-on-background contrast ratios for header, content, rail zones
 
 **`## Handoff`**
-- One sentence: implement via `powerbi-report-authoring` against `<report>.Report` PBIR definition
+- One sentence: implement via `powerbi-report-cli` against `<report>.Report` PBIR definition
 
 ---
 
