@@ -18,3 +18,7 @@ powerbi-desktop-samples/
 # Build outputs
 node_modules/
 dist/
+
+# Fabric Apps moved to Fabric-Apps-Projects/apps/ -- ignore leftover local files
+/ws_RTI_BicycleRentals/FabricApp_RTI_BicycleRentals/
+/ws_USGS_Earthquake/FabricApp_USGS_Earthquake/

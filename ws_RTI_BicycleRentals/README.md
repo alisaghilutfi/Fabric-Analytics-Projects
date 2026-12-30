@@ -123,7 +123,7 @@ on `type` when listing workspace artifacts via MCP to avoid acting on the wrong 
 | `anomalies_BicycleRentals` | Anomaly Detector | Anomaly detection over the event stream |
 | `sm_RTI_BicycleRentals` | Semantic model | DirectQuery to KQL · 10 DAX measures · 4 display folders · Copilot descriptions · OAuth2 credentials bound |
 | `rpt_RTI_BicycleRentals` | Report | 4-page live dashboard · PBIR format · 0 validation errors · **not in workspace** — manifest.json 404 on all programmatic paths (Trial capacity); pending Service UI recreation |
-| `FabricApp_RTI_BicycleRentals` | Rayfin App | 3-screen operational rebalancing tool · Network Overview, Station Detail, Rebalancing Queue · AlertSubscription write-back · **[Live](https://humid-gem-4f2e8b4d0a-northeurope.webapp.fabricapps.net)** |
+| `FabricApp_RTI_BicycleRentals` | Rayfin App | 3-screen operational rebalancing tool · Network Overview, Station Detail, Rebalancing Queue · AlertSubscription write-back · Source: `Fabric-Apps-Projects/apps/FabricApp_RTI_BicycleRentals` · **[Live](https://humid-gem-4f2e8b4d0a-northeurope.webapp.fabricapps.net)** |
 
 ---
 
