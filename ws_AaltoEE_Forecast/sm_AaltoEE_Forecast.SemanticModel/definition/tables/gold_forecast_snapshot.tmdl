@@ -4,6 +4,7 @@ table gold_forecast_snapshot
 
 	column BU
 		dataType: string
+		isHidden
 		lineageTag: f0a38aaa-448f-4ac6-a318-da8094a224c2
 		sourceLineageTag: BU
 		summarizeBy: none
@@ -13,6 +14,7 @@ table gold_forecast_snapshot
 
 	column Date
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: d49e009b-f6d2-4f89-a0bb-0a6ac7cce025
 		sourceLineageTag: Date
@@ -50,6 +52,7 @@ table gold_forecast_snapshot
 
 	column Amount
 		dataType: double
+		isHidden
 		lineageTag: 4669d252-bd71-49fc-922a-b6a94cfbf24f
 		sourceLineageTag: Amount
 		summarizeBy: sum
@@ -70,6 +73,7 @@ table gold_forecast_snapshot
 
 	column Snapshot_Timestamp
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 13150d2b-2009-41e1-90d1-3c2414b82680
 		sourceLineageTag: Snapshot_Timestamp
@@ -80,6 +84,7 @@ table gold_forecast_snapshot
 
 	column Snapshot_Date
 		dataType: string
+		isHidden
 		lineageTag: c6f2c84a-d601-4915-b7d5-5ef0f6c5b737
 		sourceLineageTag: Snapshot_Date
 		summarizeBy: none

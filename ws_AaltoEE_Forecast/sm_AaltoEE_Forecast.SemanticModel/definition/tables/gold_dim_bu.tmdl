@@ -4,6 +4,7 @@ table gold_dim_bu
 
 	column BU_Sort
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 54e7ed70-175e-40f8-af3c-194f9542bfaf
 		sourceLineageTag: BU_Sort

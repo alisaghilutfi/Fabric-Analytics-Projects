@@ -24,6 +24,7 @@ table gold_dim_date
 
 	column Month_Number
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 9214cafe-bf53-45a0-ad87-0d631bef885b
 		sourceLineageTag: Month_Number
@@ -46,6 +47,7 @@ table gold_dim_date
 
 	column Month_Short
 		dataType: string
+		isHidden
 		lineageTag: d06db1c6-c933-455d-a70a-b2d8ab1e80b7
 		sourceLineageTag: Month_Short
 		summarizeBy: none
@@ -73,6 +75,7 @@ table gold_dim_date
 
 	column Month_Sort
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 77898bf7-3fae-480c-8325-9c7863c77a52
 		sourceLineageTag: Month_Sort
