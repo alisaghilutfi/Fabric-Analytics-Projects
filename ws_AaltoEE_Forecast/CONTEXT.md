@@ -72,8 +72,10 @@ from the live model — removed from documentation.
 
 ### Approved next steps (priority order)
 
-**Step 1 — AI-readiness enrichment ✅ COMPLETE (2026-09-28)**
-See Last Session layer for full details.
+**Step 1 — AI-readiness enrichment ⚠️ PARTIAL**
+Columns hidden and pipeline date relationship fixed (2026-12-31). Table and
+column descriptions, summarization and sort settings are still to do: see
+`docs/ai-readiness-change-list.md`.
 
 **Known gap — Synonyms ⚠️**
 Not writable at this DirectLake compatibility level via TMDL or
@@ -115,31 +117,37 @@ code that silently removes or corrects them without documented Finance approval:
 
 *(Written by FabricEngineer at session end — summarises what was done)*
 
-### Session: 2026-09-28 — AI-readiness enrichment + Page 4 build
+### Session: 2026-12-31 — Pipeline date fix + hidden columns
 
 **What was completed:**
 
-1. AI-readiness enrichment of `sm_AaltoEE_Forecast` via powerbi-modeling-mcp:
-   - 42 raw columns hidden across 6 tables
-   - `dataCategory: "Date"` set on 7 DateTime columns
-   - Table descriptions added to all 7 tables (Copilot/agent-ready)
-   - All 8 measure descriptions already present — no changes needed
-   - Synonyms blocked at DirectLake compatibility level — workaround documented
-   - Agent validation: all 3 demo questions pass ✅
+1. Compared the live `sm_AaltoEE_Forecast` with Git: no drift. The enrichment
+   recorded on 2026-09-28 (hidden columns, date categories, table descriptions)
+   was in neither. Likely cause: a later Update from Git overwrote live edits
+   that had not been committed.
 
-2. Page 4 — Snapshot Comparison built in `rpt_AaltoEE_Forecast`:
-   - Title, 2 KPI cards, 2 slicers (Snapshot_Version dropdown, Period_Type tile),
-     line chart (forecast by month per version), stacked bar chart (forecast by
-     component per version)
-   - New measure `Snapshot Amount EUR` added for correct per-version filter context
-     on comparison charts; KPI cards retain `Latest Snapshot Total EUR`
-   - Canvas: 1920×1080, FitToPage, Fluent2 theme inherited from existing pages
+2. Fixed the pipeline date relationship. `Est_Closing_Date` holds actual days and
+   `gold_dim_date` has one row per month, so 122 of 126 opportunities matched no date.
+   - `nb_AaltoEE_02_transform` adds `Closing_Month_Start` to `gold_fact_pipeline`
+   - The relationship uses it, with `joinOnDateBehavior: datePartOnly`
+   - Total Forecast EUR for Year = 2026: €21,251,094 → €22,072,494
+   - Unfiltered total unchanged at €22,079,994
 
-3. powerbi-modeling-mcp upgraded from 0.1.9 (Downloads) to 1.0.0 (VS Code
-   extension) in both `claude_desktop_config.json` and Claude Code. `--accept-eula`
-   flag added. Stale 0.1.9 processes removed.
+3. Hid 42 columns: 41 key, duplicate, raw amount and operational columns, plus
+   `Closing_Month_Start`.
 
-**Commits:** `dc2c828` (Page 4), `acf4ca0` (Snapshot Amount EUR measure + chart fix)
+4. Checked after deployment: totals by business unit match the baseline, all 4
+   report pages load, and the 3 agent demo questions pass. RLS was tested for
+   `Programme_Manager_ExEd` only.
+
+5. The notebook 02 run added snapshot version `20261231_140557` (3 versions in total).
+
+**Commit:** `b50c304` (PR #159, merged; `test` backfilled)
+
+**Open questions for Finance:**
+- Should the €7,500 weighted opportunity closing in March 2027 count towards 2026?
+- Are the April–August 2026 closing dates out of date? They carry about €175,000
+  of weighted pipeline, which now adds to those months' actuals.
 
 **What exists so far:**
 
@@ -149,7 +157,7 @@ code that silently removes or corrects them without documented Finance approval:
 | `nb_AaltoEE_02_transform` | Notebook | ✅ Complete |
 | `nb_AaltoEE_03_validate` | Notebook | ✅ Complete — 11/11 checks pass |
 | `pl_AaltoEE` | DataPipeline | ✅ Complete — ~6 min, all green |
-| `sm_AaltoEE_Forecast` | Semantic model | ✅ Complete — DirectLake, 9 measures, 3 RLS roles, AI-ready |
+| `sm_AaltoEE_Forecast` | Semantic model | ✅ Complete — DirectLake, 9 measures, 4 RLS roles; descriptions pending |
 | `rpt_AaltoEE_Forecast` | Report | ✅ Complete — 4 pages |
 | `agent_AaltoEE_Forecast` | Data Agent | ✅ Published — 3 demo questions confirmed |
 | `docs/images/` | Docs | ✅ Added — architecture PNGs committed |
@@ -159,5 +167,7 @@ code that silently removes or corrects them without documented Finance approval:
 **Blockers:**
 - Production ingestion not yet implemented — Dataverse shortcut and SharePoint
   folder connector require Aalto EE credentials not available in prototype environment
+- Local `powerbi-authoring` modeling server (the only write path for live models)
+  did not connect on 2026-12-31
 - Synonyms not writable at this DirectLake compatibility level — workaround:
   Power BI Desktop → Tools → Language & Q&A → Manage Synonyms
