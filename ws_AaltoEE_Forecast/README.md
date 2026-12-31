@@ -157,7 +157,7 @@ in the 313-row Silver table pending a Finance duplicate decision.
 | gold_dim_date | Gold | 60 | — | Jan 2024 – Dec 2028, monthly grain |
 | gold_fact_net_sales | Gold | 795 | €14,635,067.81 | Joined with Dim Date + Dim BU |
 | gold_fact_accruals | Gold | 313 | €6,616,025.78 | Joined with Dim Date + Dim BU |
-| gold_fact_pipeline | Gold | 126 | €828,900.00 | Joined with Dim BU, Est_Closing_Date → Dim Date |
+| gold_fact_pipeline | Gold | 126 | €828,900.00 | Joined with Dim BU, Closing_Month_Start → Dim Date |
 | gold_forecast_snapshot | Gold | 43+ | — | Appended per pipeline run. Version: YYYYMMDD_HHMMSS |
 
 **Total Forecast EUR from Gold layer: €22,079,993.59**
@@ -190,7 +190,7 @@ Copilot descriptions. Raw columns hidden from report view.
 | ---- | -- | ----------- | --------- | ----- |
 | gold_dim_date[Date] | gold_fact_net_sales[Date] | 1:* | Single | Month-level filter |
 | gold_dim_date[Date] | gold_fact_accruals[Date] | 1:* | Single | Month-level filter |
-| gold_dim_date[Date] | gold_fact_pipeline[Est_Closing_Date] | 1:* | Single | Closing date filter 2024–2028 |
+| gold_dim_date[Date] | gold_fact_pipeline[Closing_Month_Start] | 1:* | Single | First day of the closing month, 2024–2028 |
 | gold_dim_bu[BU_Name] | gold_fact_net_sales[BU] | 1:* | Single | BU slicer propagation |
 | gold_dim_bu[BU_Name] | gold_fact_accruals[BU] | 1:* | Single | BU slicer propagation |
 | gold_dim_bu[BU_Name] | gold_fact_pipeline[BU] | 1:* | Single | BU slicer propagation |
@@ -208,7 +208,8 @@ unexpected filter behaviour.
 Five KPI cards (Actual Net Sales EUR, Accrued Forecast EUR, Total Forecast EUR,
 Weighted Pipeline EUR, Pipeline Opportunity Count), BU tile slicer, monthly
 horizontal bar chart (actuals vs accruals Jan–Dec), and BU stacked bar chart
-(Total Forecast by Business Unit). Page-level filter: Year = 2026.
+(Total Forecast by Business Unit). No page-level year filter, so the total
+includes €7,500 of weighted pipeline closing in 2027.
 
 **Page 2 — Monthly Forecast**
 Month tile slicer, BU tile slicer, four KPI cards, monthly column chart
@@ -216,8 +217,7 @@ Month tile slicer, BU tile slicer, four KPI cards, monthly column chart
 and accrual method bar chart. Page-level filter: Year = 2026.
 
 **Page 3 — Pipeline Analysis**
-Three KPI cards, Closing Year slicer (uses gold_fact_pipeline[Closing_Year]
-to avoid Dim Date range mismatch), pipeline value by probability column chart,
+Three KPI cards, closing date slicer (gold_fact_pipeline[Est_Closing_Date]), pipeline value by probability column chart,
 BU × Probability Band stacked bar chart, and open opportunities detail table
 sorted by Weighted Value This Year descending.
 

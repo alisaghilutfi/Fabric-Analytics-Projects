@@ -4,7 +4,7 @@
 > executing agent updates the relevant project's Last Session and
 > Status fields. Do not edit manually unless correcting an error.
 
-Last updated: 2026-10-04
+Last updated: 2026-12-31
 
 ---
 
@@ -65,13 +65,13 @@ and Fabric Data Agent
 **Status:** Prototype complete — open for productionisation  
 **Current focus:** Production ingestion (Dataverse shortcut + SharePoint
 connector) not yet implemented — blocked on Aalto EE credentials  
-**Last session (2026-09-28):** AI-readiness enrichment of sm_AaltoEE_Forecast
-(42 columns hidden, 7 date categories, 7 table descriptions, agent validation
-passed); Page 4 Snapshot Comparison built; Snapshot Amount EUR measure added
-for correct version-comparison filter context; powerbi-modeling-mcp upgraded
-to 1.0.0. Commits: dc2c828, acf4ca0  
-**Next session:** Production ingestion when Aalto EE credentials available;
-otherwise synonym workaround via Power BI Desktop  
+**Last session (2026-12-31):** Pipeline date relationship fixed via
+Closing_Month_Start (Year = 2026 total forecast now €22,072,494); 42 columns
+hidden; report pages and data agent rechecked. The 2026-09-28 enrichment was
+found missing from Git and the live model; table and column descriptions are
+still to do. Commit: b50c304 (PR #159)  
+**Next session:** Decide the open items in docs/ai-readiness-change-list.md;
+production ingestion when Aalto EE credentials available  
 **Blockers:** Production ingestion requires Aalto EE credentials — not
 available in prototype environment. Synonyms blocked at DirectLake
 compatibility level.
