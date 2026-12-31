@@ -288,6 +288,7 @@ df_fact_pipeline = spark.sql("""
         s.Validation_Flag,
         YEAR(s.Est_Closing_Date) AS Closing_Year,
         MONTH(s.Est_Closing_Date) AS Closing_Month,
+        date_trunc('month', s.Est_Closing_Date) AS Closing_Month_Start,
         b.BU_Sort,
         s.Ingestion_Timestamp,
         s.Source_File

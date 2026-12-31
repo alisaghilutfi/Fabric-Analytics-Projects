@@ -19,7 +19,8 @@ relationship 6443ff2a-3841-f51c-ec30-b8297c992e4b
 	toColumn: gold_dim_bu.BU_Name
 
 relationship 9db8c87f-7c68-3d81-d599-7998b88b141f
-	fromColumn: gold_fact_pipeline.Est_Closing_Date
+	joinOnDateBehavior: datePartOnly
+	fromColumn: gold_fact_pipeline.Closing_Month_Start
 	toColumn: gold_dim_date.Date
 
 relationship 0527a042-6a91-bb67-fc97-b860cc93fc23

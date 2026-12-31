@@ -4,6 +4,7 @@ table gold_fact_pipeline
 
 	column BU
 		dataType: string
+		isHidden
 		lineageTag: 3fed208a-70f5-4b7d-aaa2-2f70a323d6e3
 		sourceLineageTag: BU
 		summarizeBy: none
@@ -32,6 +33,7 @@ table gold_fact_pipeline
 
 	column Closing_Date
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 29895f5f-a1d8-4861-87ca-11dd4ba03e0a
 		sourceLineageTag: Closing_Date
@@ -94,6 +96,7 @@ table gold_fact_pipeline
 
 	column Value_EUR
 		dataType: double
+		isHidden
 		lineageTag: 04b212c1-47b0-444e-a98f-776e05049d2f
 		sourceLineageTag: Value_EUR
 		summarizeBy: sum
@@ -105,6 +108,7 @@ table gold_fact_pipeline
 
 	column Est_Value
 		dataType: double
+		isHidden
 		lineageTag: 97127777-8770-4045-876a-d9d88aabd9fc
 		sourceLineageTag: Est_Value
 		summarizeBy: sum
@@ -116,6 +120,7 @@ table gold_fact_pipeline
 
 	column Weighted_Value
 		dataType: double
+		isHidden
 		lineageTag: 708f817a-e1dd-4407-be33-cc067d2597e8
 		sourceLineageTag: Weighted_Value
 		summarizeBy: sum
@@ -127,6 +132,7 @@ table gold_fact_pipeline
 
 	column Weighted_Value_This_Year
 		dataType: double
+		isHidden
 		lineageTag: 729f0fa6-779d-41dd-8548-aa28bd50ff01
 		sourceLineageTag: Weighted_Value_This_Year
 		summarizeBy: sum
@@ -138,6 +144,7 @@ table gold_fact_pipeline
 
 	column Validation_Flag
 		dataType: string
+		isHidden
 		lineageTag: fe0c8a41-cea8-4b34-aa60-c44ce7adb591
 		sourceLineageTag: Validation_Flag
 		summarizeBy: none
@@ -157,6 +164,7 @@ table gold_fact_pipeline
 
 	column Closing_Month
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 1e32e291-e793-448e-bbd1-b544fb837da2
 		sourceLineageTag: Closing_Month
@@ -165,8 +173,20 @@ table gold_fact_pipeline
 
 		annotation SummarizationSetBy = Automatic
 
+	column Closing_Month_Start
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 59f0faaa-30d7-430c-8857-cfecab9b320a
+		sourceLineageTag: Closing_Month_Start
+		summarizeBy: none
+		sourceColumn: Closing_Month_Start
+
+		annotation SummarizationSetBy = Automatic
+
 	column BU_Sort
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 200e45b2-d53b-4703-8509-04fb732e280e
 		sourceLineageTag: BU_Sort
@@ -177,6 +197,7 @@ table gold_fact_pipeline
 
 	column Ingestion_Timestamp
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 73aca514-9826-4415-86c6-d902900c138c
 		sourceLineageTag: Ingestion_Timestamp
@@ -187,6 +208,7 @@ table gold_fact_pipeline
 
 	column Source_File
 		dataType: string
+		isHidden
 		lineageTag: 09fd6155-5fcc-42a7-83cb-2e9ee302192f
 		sourceLineageTag: Source_File
 		summarizeBy: none

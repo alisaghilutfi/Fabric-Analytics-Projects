@@ -4,6 +4,7 @@ table gold_fact_net_sales
 
 	column BU
 		dataType: string
+		isHidden
 		lineageTag: 9a4cf174-92c6-465e-8f31-1b7ea5c14f6f
 		sourceLineageTag: BU
 		summarizeBy: none
@@ -31,6 +32,7 @@ table gold_fact_net_sales
 
 	column Year_Month
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: affbac34-4fa3-4121-8659-1aa6ef16c7c7
 		sourceLineageTag: Year_Month
@@ -41,6 +43,7 @@ table gold_fact_net_sales
 
 	column Date
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: fa9cec78-ae63-4684-ab1a-afd772501d98
 		sourceLineageTag: Date
@@ -51,6 +54,7 @@ table gold_fact_net_sales
 
 	column Net_Sales
 		dataType: double
+		isHidden
 		lineageTag: fe1a6430-f46c-483e-a27b-5ce8b3173c2d
 		sourceLineageTag: Net_Sales
 		summarizeBy: sum
@@ -62,6 +66,7 @@ table gold_fact_net_sales
 
 	column Validation_Flag
 		dataType: string
+		isHidden
 		lineageTag: e44631af-4f82-4335-bf9a-0c4733f6f7b5
 		sourceLineageTag: Validation_Flag
 		summarizeBy: none
@@ -71,6 +76,7 @@ table gold_fact_net_sales
 
 	column Quarter
 		dataType: string
+		isHidden
 		lineageTag: 1b668e31-591e-450b-8c18-3181792999d3
 		sourceLineageTag: Quarter
 		summarizeBy: none
@@ -80,6 +86,7 @@ table gold_fact_net_sales
 
 	column Month_Name
 		dataType: string
+		isHidden
 		lineageTag: d834339e-1fed-4f04-916f-a03870e4f6f0
 		sourceLineageTag: Month_Name
 		summarizeBy: none
@@ -89,6 +96,7 @@ table gold_fact_net_sales
 
 	column Period_Type
 		dataType: string
+		isHidden
 		lineageTag: e471f40a-09ab-45b2-8d43-3264aedfc5e0
 		sourceLineageTag: Period_Type
 		summarizeBy: none
@@ -98,6 +106,7 @@ table gold_fact_net_sales
 
 	column Ingestion_Timestamp
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 16983eb5-5f4f-4f3d-bff0-8e1b86f5e05d
 		sourceLineageTag: Ingestion_Timestamp
@@ -108,6 +117,7 @@ table gold_fact_net_sales
 
 	column Source_File
 		dataType: string
+		isHidden
 		lineageTag: b66543f0-39c3-4499-b821-6cd82f28b6c5
 		sourceLineageTag: Source_File
 		summarizeBy: none
