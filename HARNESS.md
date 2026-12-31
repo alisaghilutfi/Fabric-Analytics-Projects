@@ -231,13 +231,13 @@ FabricEngineer defaults to the remote server for Fabric workspace models; the ro
 
 ### Claude Code — Fabric MCP server (project scope, added 2026-12-20)
 
-`.mcp.json` registers `fabric-mcp-server`: `npx -y @microsoft/fabric-mcp@1.9.0 server start --mode all --read-only`. Tool prefix `mcp__fabric-mcp-server__`. Read-only by design: `docs_*` (API specs, item types; work offline), `core_*`, `onelake_*`, `jobs_*` and `datafactory_*` (live; need `az login` before the server starts). It complements the Fabric Core connector, which stays the path for lifecycle writes. `onelake_list-workspaces` returns only workspaces visible to the signed-in account. The version is pinned, so bump it deliberately.
+`.mcp.json` registers `fabric-mcp-server`: `npx -y @microsoft/fabric-mcp@1.10.0 server start --mode all --read-only`. Tool prefix `mcp__fabric-mcp-server__`. Read-only by design: `docs_*` (API specs, item types; work offline), `core_*`, `onelake_*`, `jobs_*` and `datafactory_*` (live; need `az login` before the server starts). Since 1.10.0, `datafactory_execute-query` is not available in read-only mode. It complements the Fabric Core connector, which stays the path for lifecycle writes. `onelake_list-workspaces` returns only workspaces visible to the signed-in account. The version is pinned, so bump it deliberately.
 
 VS Code Copilot-side MCP servers: see docs/harness-history.md.
 
-### Skills-for-Fabric (Claude Code v0.3.27, Copilot CLI v0.3.19)
+### Skills-for-Fabric (Claude Code and Copilot CLI v0.3.27)
 
-skills-for-fabric, two separate installs (versions checked 2026-12-30). Claude Code v0.3.27: `~/.claude/plugins/cache/fabric-collection/` (powerbi-authoring, fabric-skills); update with `claude plugin marketplace update fabric-collection` then `claude plugin update <plugin>@fabric-collection`. Copilot CLI v0.3.19: `~/.copilot/installed-plugins/fabric-collection/`; update with `copilot plugin update --all`. Always update both. fabric-authoring and fabric-consumption are legacy aliases of fabric-skills.
+skills-for-fabric, two separate installs (versions checked 2026-12-31). Claude Code v0.3.27: `~/.claude/plugins/cache/fabric-collection/` (powerbi-authoring, fabric-skills); update with `claude plugin marketplace update fabric-collection` then `claude plugin update <plugin>@fabric-collection`. Copilot CLI v0.3.27: `~/.copilot/installed-plugins/fabric-collection/`; update with `copilot plugin update --all`. Always update both. fabric-authoring and fabric-consumption are legacy aliases of fabric-skills.
 
 ### Write path notes
 
@@ -452,7 +452,7 @@ Set as Canvas background (not Wallpaper), Stretch fit, 0% transparency.
 | Fabric auto-commits during active Git sessions | Rebase your commits on top — never force push |
 | `.pbix` open in Desktop → Bridge `reportDir: null` | Must open `.pbip` file, not `.pbix` or `definition.pbir` |
 | Desktop reload touches `database.tmdl` / `model.tmdl` | Always `git checkout --` these files before committing |
-| `powerbi-report-author` is not an npm package | It comes bundled with `powerbi-authoring@fabric-collection` plugin |
+| `powerbi-report-author` is not the npm package name | Install or update it with `npm install -g @microsoft/powerbi-report-authoring-cli` |
 | `@pbir/cli` does not exist on npm | The correct package is `@microsoft/powerbi-desktop-bridge-cli` |
 | `list_workspace_artifacts` returns Eventhouse and KQL Database with identical `displayName` | Always filter on `type` before acting |
 | Writes declined 'when asked to confirm' | Stale v0.1.9 registration (requires confirmation by default) — check `claude mcp list` / `claude mcp get <name>` for scope, remove the stale entry |
